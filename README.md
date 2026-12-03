@@ -8,7 +8,7 @@ Plain HTML + CSS + vanilla JS with no dependencies and self-hosted brand fonts. 
 ## Run it
 Laragon already serves the folder: **http://localhost/hulul-premium/**
 
-| Page | File |
+| Page | File (English, at the root; the Arabic copy has the same name under `ar/`) |
 |---|---|
 | Home (logo preloader on every visit) | `index.html` |
 | About | `about.html` |
@@ -25,7 +25,7 @@ Laragon already serves the folder: **http://localhost/hulul-premium/**
 | Design system | `design/frames/design-system.html` |
 
 ## Languages
-- Arabic (RTL) at the root, English (LTR) under `/en/`, with the same 16 pages in each.
+- **English is the default**: English (LTR) is at the site root, so `http://localhost/hulul-premium/` opens in English. Arabic (RTL) is under `/ar/`. Each language has the same 16 pages.
 - The language button in the nav (`EN` / `عربي`) opens **the same page** in the other language. `tools/build.py` works out the link, and both versions get `hreflang` tags.
 - The CSS is written with logical properties, so one stylesheet serves both directions. The few direction-specific fixes (arrows, hero overlay, WhatsApp button side, menu animation) are at the end of `main.css` under "ENGLISH / LTR".
 - Responsive check: all 32 pages pass with no horizontal overflow at 320, 375, 414, 768, 1024, 1280, 1440 and 1920 px.
@@ -48,12 +48,12 @@ pointing nudges toward the buttons, thumbs up pumps the thumb, jumping crouches/
 He appears at most once per screen and is hidden or resized on small screens so he never covers text. Reduced-motion users see him still. The styles are at the end of `main.css` under "MOHSEN".
 
 ## Editing pages — important
-The HTML files in the root, `services/` and `blog/` are **generated**. Edit the source instead:
+The HTML files in the root, `services/`, `blog/` and `ar/` are **generated**. Edit the source instead:
 
 ```
-src/pages/            Arabic pages (same folder layout as the output)
+src/pages/            Arabic pages, built to ar/
 src/partials/         layout.html, nav.html, footer.html, sprite.html (icons), preloader.html
-src/en/pages/         English pages, built to en/
+src/en/pages/         English pages, built to the site root (default language)
 src/en/partials/      English nav, footer, preloader (layout and icons are shared)
 tools/build.py        assembles both languages (Python 3.8+, no packages)
 ```

@@ -16,13 +16,13 @@ Each source page starts with a front-matter comment:
       preloader="true"       optional, home page only
     -->
 
-Arabic pages live in src/pages/ and build to the site root; English pages live in
-src/en/pages/ and build to en/. English pages use src/en/partials/ (nav, footer,
+English is the default language. English pages live in src/en/pages/ and build to
+the site root; Arabic pages live in src/pages/ and build to ar/. English pages use src/en/partials/ (nav, footer,
 preloader) and share layout.html and sprite.html.
 
 Placeholders available in pages and partials:
   {{base}}  relative path to the site root (assets live there)
-  {{home}}  relative path to this language's pages ("{{base}}" or "{{base}}en/")
+  {{home}}  relative path to this language's pages ("{{base}}" for English, "{{base}}ar/" for Arabic)
   {{alt}}   the same page in the other language (used by the language switch)
 All links are relative, so they work on file://, on localhost and in any sub-folder.
 In Blade, these map 1:1 to a layout with @include('partials.nav') etc.
@@ -76,9 +76,11 @@ def build_file_fonts():
 
 LANGS = {
     # lang: (source folder, output prefix, dir, og locale, default title)
-    "ar": (SRC, "", "rtl", "ar_EG", "حلول"),
-    "en": (SRC / "en", "en/", "ltr", "en_US", "HULUL"),
+    # English is the default language: it builds to the site root; Arabic builds to ar/.
+    "ar": (SRC, "ar/", "rtl", "ar_EG", "حلول"),
+    "en": (SRC / "en", "", "ltr", "en_US", "HULUL"),
 }
+DEFAULT_LANG = "en"
 
 
 def lang_partial(lang, name):
@@ -104,8 +106,8 @@ def build_page(lang, page):
     other_src = LANGS[other][0] / "pages" / rel
     other_rel = rel.as_posix() if other_src.exists() else "index.html"
     alt = base + LANGS[other][1] + other_rel
-    ar_href = base + (rel.as_posix() if lang == "ar" else other_rel)
-    en_href = base + "en/" + (rel.as_posix() if lang == "en" else other_rel)
+    ar_href = base + LANGS["ar"][1] + (rel.as_posix() if lang == "ar" else other_rel)
+    en_href = base + LANGS["en"][1] + (rel.as_posix() if lang == "en" else other_rel)
     preloader = meta.get("preloader") == "true"
 
     shared = {"base": base, "home": home, "alt": alt, "socials": SOCIALS}

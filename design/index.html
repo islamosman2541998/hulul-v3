@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HULUL — Premium Redesign · Design Board</title>
+<style>
+  :root { --canvas: #1e1e1e; --panel: #2c2c2c; --text: #e6e6e6; --muted: #9a9a9a; --accent: #54e0c5; --indigo: #14056b; --zoom: .5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--text); font: 13px/1.5 "Inter", "Segoe UI", system-ui, sans-serif; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 18px; background: var(--panel); border-bottom: 1px solid #3a3a3a; }
+  .bar .title { font-weight: 600; }
+  .bar .title span { color: var(--muted); font-weight: 400; margin-left: 8px; }
+  .bar .sp { flex: 1; }
+  .zoom { display: flex; background: #383838; border-radius: 8px; padding: 3px; }
+  .zoom button { border: 0; background: transparent; color: var(--text); padding: 6px 12px; border-radius: 6px; cursor: pointer; font: inherit; }
+  .zoom button.on { background: var(--accent); color: var(--indigo); font-weight: 700; }
+  .bar a { color: var(--accent); text-decoration: none; }
+  .legend { display: flex; gap: 8px; }
+  .legend i { width: 18px; height: 18px; border-radius: 4px; display: inline-block; border: 1px solid #444; }
+  .canvas { padding: 60px 60px 120px; overflow-x: auto; }
+  .page-row { display: flex; gap: 80px; align-items: flex-start; margin-bottom: 100px; width: max-content; }
+  .row-title { font-size: 22px; font-weight: 600; margin: 0 0 30px; color: #fff; }
+  .row-title small { color: var(--muted); font-size: 13px; font-weight: 400; margin-left: 10px; }
+  .frame { flex: none; }
+  .frame-label { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); margin-bottom: 8px; font-size: 12px; }
+  .frame-label b { color: var(--text); font-weight: 500; }
+  .frame-label a { color: var(--muted); text-decoration: none; }
+  .frame-label a:hover { color: var(--accent); }
+  .frame-box { position: relative; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #3a3a3a, 0 20px 50px rgba(0,0,0,.4); }
+  .frame-box iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; transform: scale(var(--zoom)); background: #fff; }
+  .notes { max-width: 820px; background: var(--panel); border: 1px solid #3a3a3a; border-radius: 12px; padding: 24px 28px; margin: 0 0 60px; color: #cfcfcf; }
+  .notes h3 { margin: 0 0 10px; color: #fff; font-size: 15px; }
+  .notes ol { margin: 0; padding-left: 20px; }
+  .notes code { background: #383838; padding: 1px 6px; border-radius: 4px; color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="title">HULUL — Premium Redesign <span>Design board · v1 · Dec 2026</span></div>
+    <div class="legend" title="Brand colors"><i style="background:#f8fafc"></i><i style="background:#54e0c5"></i><i style="background:#14056b"></i><i style="background:#f2bf04"></i></div>
+    <div class="sp"></div>
+    <div class="zoom" id="zoom"><button data-z=".33">33%</button><button data-z=".5" class="on">50%</button><button data-z=".75">75%</button><button data-z="1">100%</button></div>
+  </div>
+
+  <div class="canvas">
+    <div class="notes">
+      <h3>Importing these frames into Figma</h3>
+      <ol>
+        <li>The frames below are the live frontend pages (<code>http://localhost/hulul-premium/</code>), so the board always matches the code. Open one with <b>open ↗</b>.</li>
+        <li>In Figma, run the <b>html.to.design</b> plugin → paste the frame URL → choose width <code>1440</code> (desktop) or <code>390</code> (mobile).</li>
+        <li>It imports as editable Figma layers, with auto-layout where possible. Install <b>Hacen Tunisia</b> and <b>Myriad Pro</b> locally first so the text layers keep the brand fonts.</li>
+      </ol>
+    </div>
+
+    <h2 class="row-title">00 · Design System <small>colors, type, buttons, forms, cards</small></h2>
+    <div class="page-row">
+      <div class="frame" data-src="frames/design-system.html" data-w="1440" data-label="Design System — Desktop 1440"></div>
+    </div>
+
+    <h2 class="row-title">01 · Home <small>الصفحة الرئيسية — RTL</small></h2>
+    <div class="page-row">
+      <div class="frame" data-src="../index.html" data-w="1440" data-label="Home — Desktop 1440"></div>
+      <div class="frame" data-src="../index.html" data-w="390" data-label="Home — Mobile 390"></div>
+    </div>
+
+    <h2 class="row-title">02 · Service detail <small>التسويق الرقمي ونمو الأداء — template for all 6 services</small></h2>
+    <div class="page-row">
+      <div class="frame" data-src="../services/digital-marketing.html" data-w="1440" data-label="Service — Desktop 1440"></div>
+      <div class="frame" data-src="../services/digital-marketing.html" data-w="390" data-label="Service — Mobile 390"></div>
+    </div>
+
+    <h2 class="row-title">03 · Company <small>من نحن · خدماتنا · الوظائف</small></h2>
+    <div class="page-row">
+      <div class="frame" data-src="../about.html" data-w="1440" data-label="About — Desktop 1440"></div>
+      <div class="frame" data-src="../services.html" data-w="1440" data-label="Services — Desktop 1440"></div>
+      <div class="frame" data-src="../careers.html" data-w="1440" data-label="Careers — Desktop 1440"></div>
+    </div>
+
+    <h2 class="row-title">04 · Work &amp; content <small>أعمالنا · المقالات · المقال</small></h2>
+    <div class="page-row">
+      <div class="frame" data-src="../portfolio.html" data-w="1440" data-label="Portfolio — Desktop 1440"></div>
+      <div class="frame" data-src="../blog.html" data-w="1440" data-label="Blog — Desktop 1440"></div>
+      <div class="frame" data-src="../blog/how-to-choose-agency.html" data-w="1440" data-label="Article — Desktop 1440"></div>
+    </div>
+
+    <h2 class="row-title">05 · Contact <small>تواصل معنا · 404</small></h2>
+    <div class="page-row">
+      <div class="frame" data-src="../contact.html" data-w="1440" data-label="Contact — Desktop 1440"></div>
+      <div class="frame" data-src="../contact.html" data-w="390" data-label="Contact — Mobile 390"></div>
+      <div class="frame" data-src="../404.html" data-w="1440" data-label="404 — Desktop 1440"></div>
+    </div>
+
+    <h2 class="row-title">06 · English (LTR) <small>every page also exists under /en/</small></h2>
+    <div class="page-row">
+      <div class="frame" data-src="../en/index.html" data-w="1440" data-label="EN Home — Desktop 1440"></div>
+      <div class="frame" data-src="../en/index.html" data-w="390" data-label="EN Home — Mobile 390"></div>
+      <div class="frame" data-src="../en/services/web-apps.html" data-w="1440" data-label="EN Service — Desktop 1440"></div>
+      <div class="frame" data-src="../en/contact.html" data-w="390" data-label="EN Contact — Mobile 390"></div>
+    </div>
+  </div>
+
+<script>
+  var root = document.documentElement;
+  var frames = [].slice.call(document.querySelectorAll('.frame'));
+  frames.forEach(function (f, i) {
+    var w = +f.dataset.w;
+    f.innerHTML = '<div class="frame-label"><b>' + f.dataset.label + '</b><a href="' + f.dataset.src + '" target="_blank">open ↗</a></div>' +
+      '<div class="frame-box"><iframe src="' + f.dataset.src + '?f=' + i + '" width="' + w + '" height="900" title="' + f.dataset.label + '"></iframe></div>';
+    f._h = 900;
+  });
+  function layout() {
+    var z = parseFloat(getComputedStyle(root).getPropertyValue('--zoom'));
+    frames.forEach(function (f) {
+      var box = f.querySelector('.frame-box'), ifr = box.firstChild, w = +f.dataset.w;
+      ifr.height = f._h;
+      box.style.width = (w * z) + 'px';
+      box.style.height = (f._h * z) + 'px';
+    });
+  }
+  window.addEventListener('message', function (e) {
+    if (!e.data || !e.data.height) return;
+    frames.forEach(function (f) {
+      var ifr = f.querySelector('iframe');
+      if (ifr && ifr.contentWindow === e.source) { f._h = e.data.height; }
+    });
+    layout();
+  });
+  document.getElementById('zoom').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
+    root.style.setProperty('--zoom', b.dataset.z);
+    layout();
+  });
+  layout();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلول | Design System</title>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<script>document.documentElement.className = "js";</script>
+<style>
+  body { background: var(--bg); }
+  .ds-head { background: var(--indigo-950); color: var(--brand-snow); padding: 64px 0; position: relative; overflow: hidden; }
+  .ds-head::after { content: ""; position: absolute; inset: auto -10% -60% auto; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(84,224,197,.3), transparent 65%); }
+  .ds-head .container { display: flex; justify-content: space-between; align-items: end; gap: 30px; position: relative; z-index: 1; }
+  .ds-head h1 { font-size: 64px; margin-top: 16px; }
+  .ds-head p { color: rgba(248,250,252,.7); max-width: 50ch; }
+  .ds-block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .ds-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 30px; }
+  .ds-label h2 { font-size: 30px; }
+  .ds-label span { font-family: var(--font-en); color: var(--ink-muted); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .sw { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .sw-color { height: 200px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .sw-color b { font-family: var(--font-en); font-size: 30px; }
+  .sw-info { padding: 18px 22px; font-size: 14px; color: var(--ink-soft); display: grid; gap: 4px; }
+  .sw-info strong { color: var(--ink); font-size: 16px; }
+  .scale { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 20px; }
+  .scale div { height: 70px; border-radius: 14px; display: flex; align-items: end; padding: 8px 10px; font-family: var(--font-en); font-size: 11px; font-weight: 700; }
+  .ratio { display: flex; height: 22px; border-radius: 999px; overflow: hidden; margin-top: 26px; font-family: var(--font-en); font-size: 11px; font-weight: 700; }
+  .ratio div { display: grid; place-items: center; }
+  .type-row { display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: baseline; padding: 22px 0; border-top: 1px dashed var(--line); }
+  .type-row:first-child { border-top: 0; }
+  .type-row .meta { font-family: var(--font-en); font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+  .type-row .meta b { color: var(--ink); display: block; font-size: 15px; }
+  .fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
+  .font-card { border-radius: var(--r-lg); padding: 34px; background: #fff; border: 1px solid var(--line); }
+  .font-card.dark { background: var(--indigo-800); color: var(--brand-snow); border: 0; }
+  .font-card .aa { font-size: 120px; line-height: 1; margin: 18px 0; }
+  .font-card .glyphs { font-size: 22px; opacity: .7; letter-spacing: .04em; word-break: break-all; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .panel { padding: 34px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); }
+  .panel.dark { background: var(--indigo-900); border: 0; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sub { font-family: var(--font-en); font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
+  .panel.dark .sub { color: rgba(248,250,252,.5); }
+  .field { display: grid; gap: 8px; }
+  .field label { font-size: 14px; font-weight: 700; }
+  .field input, .field select, .field textarea { height: 56px; border-radius: 16px; border: 1.5px solid var(--line); padding: 0 18px; font: inherit; background: var(--bg); color: var(--ink); }
+  .field textarea { height: 120px; padding-top: 14px; resize: none; }
+  .field input:focus { outline: 0; border-color: var(--brand-mint); box-shadow: 0 0 0 4px rgba(84,224,197,.2); }
+  .field.focus input { border-color: var(--brand-mint); box-shadow: 0 0 0 4px rgba(84,224,197,.2); background: #fff; }
+  .radius-demo { display: flex; gap: 16px; align-items: end; }
+  .radius-demo div { width: 90px; height: 90px; background: var(--indigo-50); border: 1.5px solid var(--indigo-200); display: grid; place-items: end center; padding-bottom: 8px; font-family: var(--font-en); font-size: 12px; font-weight: 700; }
+  .shadow-demo { display: flex; gap: 24px; }
+  .shadow-demo div { flex: 1; height: 110px; border-radius: 20px; background: #fff; display: grid; place-items: center; font-family: var(--font-en); font-size: 13px; font-weight: 700; }
+  .logo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .logo-board div { height: 180px; border-radius: var(--r-lg); display: grid; place-items: center; }
+  .logo-board img { height: 52px; }
+</style>
+</head>
+<body>
+
+<header class="ds-head on-dark">
+  <div class="container">
+    <div>
+      <span class="eyebrow">HULUL — Design System v1.0</span>
+      <h1>نظام التصميم</h1>
+      <p>الأساس البصري للموقع الجديد: الألوان الرسمية، الخطوط، المسافات، والمكونات. كل الصفحات مبنية من هذه العناصر.</p>
+    </div>
+    <img src="../../assets/img/logo-white.png" alt="HULUL" style="height:56px">
+  </div>
+</header>
+
+<!-- COLORS -->
+<section class="ds-block">
+  <div class="container">
+    <div class="ds-label"><h2>الألوان الرسمية</h2><span>01 — Color</span></div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-color" style="background:#14056b;color:#f8fafc"><span>Primary</span><b dir="ltr">#14056B</b></div><div class="sw-info"><strong>Indigo — النيلي</strong>الخلفيات الداكنة، العناوين، النصوص الأساسية<span class="en">RGB 20 · 5 · 107</span></div></div>
+      <div class="sw"><div class="sw-color" style="background:#54e0c5;color:#14056b"><span>Accent</span><b dir="ltr">#54E0C5</b></div><div class="sw-info"><strong>Mint — النعناعي</strong>الإبراز، الحالة النشطة، التوهج على الخلفيات الداكنة<span class="en">RGB 84 · 224 · 197</span></div></div>
+      <div class="sw"><div class="sw-color" style="background:#f2bf04;color:#14056b"><span>Action</span><b dir="ltr">#F2BF04</b></div><div class="sw-info"><strong>Sun — الأصفر</strong>أزرار الدعوة لاتخاذ إجراء فقط (CTA)، بحد أدنى<span class="en">RGB 242 · 191 · 4</span></div></div>
+      <div class="sw"><div class="sw-color" style="background:#f8fafc;color:#14056b;border-bottom:1px solid var(--line)"><span>Base</span><b dir="ltr">#F8FAFC</b></div><div class="sw-info"><strong>Snow — الأبيض</strong>خلفية الصفحات والنص على الخلفيات الداكنة<span class="en">RGB 248 · 250 · 252</span></div></div>
+    </div>
+
+    <div class="scale">
+      <div style="background:#0a0238;color:#fff">950</div><div style="background:#0f0452;color:#fff">900</div><div style="background:#14056b;color:#fff">800 ★</div><div style="background:#24158a;color:#fff">700</div><div style="background:#3a2bb0;color:#fff">600</div><div style="background:#c9c4ef">200</div><div style="background:#e7e4fa">100</div><div style="background:#f3f1fd">50</div>
+    </div>
+    <div class="scale" style="grid-template-columns:repeat(7,1fr)">
+      <div style="background:#1f9e86;color:#fff">Mint 700</div><div style="background:#54e0c5">Mint 500 ★</div><div style="background:#98ecdc">Mint 300</div><div style="background:#dcf9f3">Mint 100</div><div style="background:#c99c00;color:#fff">Sun 600</div><div style="background:#f2bf04">Sun 500 ★</div><div style="background:#fdf3cc">Sun 100</div>
+    </div>
+    <div class="ratio">
+      <div style="flex:55;background:#f8fafc;border:1px solid var(--line)">Snow 55%</div>
+      <div style="flex:30;background:#14056b;color:#fff">Indigo 30%</div>
+      <div style="flex:10;background:#54e0c5">Mint 10%</div>
+      <div style="flex:5;background:#f2bf04">5%</div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section class="ds-block">
+  <div class="container">
+    <div class="ds-label"><h2>الخطوط</h2><span>02 — Typography</span></div>
+    <div class="fonts">
+      <div class="font-card dark"><div class="sub">Arabic</div><b style="font-size:22px">Hacen Tunisia Bold</b><div class="aa">أبجد</div><div class="glyphs">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي ٠١٢٣٤٥٦٧٨٩</div></div>
+      <div class="font-card"><div class="sub">English</div><b style="font-size:22px" class="en">Myriad Pro</b><div class="aa en">Aa</div><div class="glyphs en">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div></div>
+    </div>
+    <div class="panel">
+      <div class="type-row"><div class="meta"><b>Display</b>92 / 1.08 · Bold</div><div style="font-size:72px;font-weight:800;line-height:1.1">نمو حقيقي يُقاس</div></div>
+      <div class="type-row"><div class="meta"><b>H1</b>64 / 1.2 · Bold</div><div style="font-size:56px;font-weight:800;line-height:1.2">هل أنت مستعد لبدء مشروعك؟</div></div>
+      <div class="type-row"><div class="meta"><b>H2</b>48 / 1.2 · Bold</div><div style="font-size:44px;font-weight:800;line-height:1.2">مشاريع صنعت فرقًا حقيقيًا</div></div>
+      <div class="type-row"><div class="meta"><b>H3</b>28 / 1.3 · Bold</div><div style="font-size:28px;font-weight:800">تطوير المواقع والتطبيقات</div></div>
+      <div class="type-row"><div class="meta"><b>Body Large</b>19 / 1.75 · Regular</div><div style="font-size:19px;color:var(--ink-soft)">نقدم حلولًا رقمية إبداعية وتقنية لمساعدة عملك على النمو والتواصل والتميّز عبر الإنترنت.</div></div>
+      <div class="type-row"><div class="meta"><b>Body</b>16 / 1.75 · Regular</div><div style="color:var(--ink-soft)">من الاستراتيجية حتى التنفيذ، يقدم فريقنا نتائج احترافية مصممة خصيصًا لعلامتك التجارية.</div></div>
+      <div class="type-row"><div class="meta"><b>Numbers</b>Myriad Pro · 72 · Bold</div><div class="en" style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-.03em">1256<sup style="font-size:.45em;color:var(--brand-mint)">+</sup></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUTTONS -->
+<section class="ds-block">
+  <div class="container">
+    <div class="ds-label"><h2>الأزرار والوسوم</h2><span>03 — Buttons &amp; Chips</span></div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="sub">On light</div>
+        <div class="row" style="margin-bottom:18px">
+          <a class="btn btn-sun">اطلب خدمة <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></a>
+          <a class="btn btn-indigo">ابدأ مشروعك <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></a>
+          <a class="btn btn-ghost" style="color:var(--indigo-800)">شاهد أعمالنا</a>
+        </div>
+        <div class="row" style="margin-bottom:24px">
+          <a class="btn btn-sun btn-sm">صغير <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></a>
+          <a class="btn btn-mint btn-sm">اشترك</a>
+          <a class="link-arrow">رابط نصي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
+        </div>
+        <div class="row"><span class="chip">افتراضي</span><span class="chip chip-mint">نعناعي</span><span class="chip chip-sun">أصفر</span><span class="eyebrow">عنوان قسم</span></div>
+      </div>
+      <div class="panel dark on-dark" style="color:var(--brand-snow)">
+        <div class="sub">On dark</div>
+        <div class="row" style="margin-bottom:18px">
+          <a class="btn btn-sun">احجز استشارة <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></a>
+          <a class="btn btn-mint">ابدأ الآن <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></a>
+          <a class="btn btn-ghost-light">شاهد أعمالنا</a>
+        </div>
+        <div class="row" style="margin-bottom:24px"><span class="chip chip-dark">إعلانات ممولة</span><span class="chip chip-dark">SEO</span><span class="chip chip-mint">موقع إلكتروني</span></div>
+        <div class="row"><span class="eyebrow">عنوان قسم</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<section class="ds-block">
+  <div class="container">
+    <div class="ds-label"><h2>عناصر النماذج</h2><span>04 — Form fields</span></div>
+    <div class="panel">
+      <div class="grid-3">
+        <div class="field"><label>الاسم بالكامل</label><input placeholder="اكتب اسمك"></div>
+        <div class="field focus"><label>رقم الجوال</label><input value="+20 106 100 1368" dir="ltr" style="text-align:right"></div>
+        <div class="field"><label>الخدمة المطلوبة</label><select><option>تطوير موقع إلكتروني</option></select></div>
+      </div>
+      <div class="field" style="margin-top:20px"><label>تفاصيل المشروع</label><textarea placeholder="أخبرنا عن مشروعك وأهدافك…"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<!-- RADIUS / SHADOW / LOGO -->
+<section class="ds-block">
+  <div class="container">
+    <div class="ds-label"><h2>الزوايا والظلال والشعار</h2><span>05 — Radius · Elevation · Logo</span></div>
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="panel"><div class="sub">Radius</div><div class="radius-demo"><div style="border-radius:8px">8</div><div style="border-radius:12px">12</div><div style="border-radius:20px">20</div><div style="border-radius:28px">28</div><div style="border-radius:40px">40</div><div style="border-radius:999px;width:150px">pill</div></div></div>
+      <div class="panel" style="background:var(--bg)"><div class="sub">Elevation</div><div class="shadow-demo"><div style="box-shadow:var(--shadow-sm)">SM</div><div style="box-shadow:var(--shadow-md)">MD</div><div style="box-shadow:var(--shadow-lg)">LG</div><div style="box-shadow:var(--glow-mint)">Glow</div></div></div>
+    </div>
+    <div class="logo-board">
+      <div style="background:#14056b"><img src="../../assets/img/logo-white.png" alt=""></div>
+      <div style="background:#0a0238"><img src="../../assets/img/logo-white.png" alt=""></div>
+      <div style="background:#f8fafc;border:1px solid var(--line)"><img src="../../assets/img/logo-white.png" alt="" style="filter:brightness(0) saturate(100%) invert(9%) sepia(72%) saturate(5946%) hue-rotate(250deg) brightness(70%)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="ds-block" style="border:0">
+  <div class="container">
+    <div class="ds-label"><h2>البطاقات</h2><span>06 — Cards</span></div>
+    <div class="grid-3">
+      <article class="svc svc-mint" style="min-height:280px">
+        <div class="svc-top"><span class="svc-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 10l-2 2 2 2M14 10l2 2-2 2"/></svg></span><span class="svc-num">02</span></div>
+        <div><h3>بطاقة خدمة</h3><p>عنوان ووصف مختصر وسهم للانتقال.</p></div>
+      </article>
+      <div class="stat featured" style="border-radius:var(--r-lg)"><b>12<sup>+</sup></b><span>بطاقة إحصائية</span></div>
+      <div class="quote dark"><span class="mark">”</span><p style="font-size:18px">بطاقة رأي عميل — النسخة الداكنة المميزة.</p><div class="who"><span class="av">ع</span><div><b>اسم العميل</b><small>المنصب — الشركة</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

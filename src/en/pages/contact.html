@@ -1,0 +1,84 @@
+<!--page
+  title="Contact | HULUL"
+  description="Contact Hulul in Cairo or Jeddah, or request a service and our team will get back to you within 24 hours."
+  nav="contact"
+-->
+<!-- ============ PAGE HERO ============ -->
+<header class="hero-full page-hero-img">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=2400&q=80" alt=""></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="crumbs"><a href="{{home}}index.html">Home</a><span>/</span><b>Contact</b></div>
+      <h1>Let’s build something <span class="hl-mint">great together</span></h1>
+      <p class="lead">Share your project and our team will get back to you within 24 working hours.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CONTACT ============ -->
+<section class="section">
+  <div class="container contact-grid">
+    <div class="info-stack">
+      <div class="info-card dark">
+        <span class="chip chip-dark">Egypt</span>
+        <h3>Cairo office</h3>
+        <ul>
+          <li><svg width="18" height="18"><use href="#i-pin"/></svg><span>7 Abd El-Rahman Hussein St, Dokki — Giza</span></li>
+          <li><svg width="18" height="18"><use href="#i-phone"/></svg><span><a href="tel:+201061001368">01061001368</a> — <a href="tel:+201061001515">01061001515</a></span></li>
+          <li><svg width="18" height="18"><use href="#i-mail"/></svg><a href="mailto:info@hululeg.com">info@hululeg.com</a></li>
+        </ul>
+      </div>
+      <div class="info-card sun">
+        <span class="chip" style="background:rgba(20,5,107,.1);border-color:transparent">Saudi Arabia</span>
+        <h3>Jeddah office</h3>
+        <ul>
+          <li><svg width="18" height="18"><use href="#i-pin"/></svg><span>Al Sharafiyah, King Fahd Rd — Jeddah</span></li>
+          <li><svg width="18" height="18"><use href="#i-phone"/></svg><a href="https://wa.me/966561611117" target="_blank" rel="noopener">+966 56 161 1117</a></li>
+          <li><svg width="18" height="18"><use href="#i-mail"/></svg><a href="mailto:info@hololnet.com">info@hololnet.com</a></li>
+        </ul>
+      </div>
+      <div class="info-card has-mascot">
+        <img class="card-mascot" src="{{base}}assets/img/mohsen/wave.webp" alt="" width="515" height="720" loading="lazy" aria-hidden="true">
+        <h3 style="margin-top:0">Prefer a quick chat?</h3>
+        <p style="color:var(--ink-soft);margin-bottom:18px">Message us on WhatsApp and we'll reply as soon as possible during working hours.</p>
+        <a href="https://wa.me/201061001368" target="_blank" rel="noopener" class="btn btn-indigo">WhatsApp <span class="ic"><svg width="16" height="16"><use href="#i-whatsapp"/></svg></span></a>
+      </div>
+    </div>
+
+    <div class="form-card" id="request">
+      <span class="eyebrow">Request a service</span>
+      <h2>Tell us about your project</h2>
+      <p>The clearer the details, the more accurate our proposal.</p>
+      <form class="form-grid" data-front-form>
+        <div class="field"><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="name" required placeholder="Your name"></div>
+        <div class="field"><label for="c-company">Company <span class="req">*</span></label><input id="c-company" name="company" required placeholder="Company or business name"></div>
+        <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required placeholder="name@company.com"></div>
+        <div class="field"><label for="c-phone">Phone <span class="req">*</span></label><input id="c-phone" name="phone" type="tel" required placeholder="+20"></div>
+        <div class="field full"><label for="c-svc">Service <span class="req">*</span></label><select id="c-svc" name="service" required><option value="">Choose a service</option><option value="strategy-branding">Strategy &amp; Branding</option><option value="digital-marketing">Digital Marketing &amp; Growth</option><option value="creative-content">Creative &amp; Content</option><option value="production">Production &amp; Photography</option><option value="web-apps">Web &amp; App Development</option><option value="ai-tech">AI &amp; Tech Solutions</option><option value="other">More than one / not sure</option></select></div>
+        <div class="field full"><label>Expected timeline</label>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="timeline" value="flexible" checked><span>Flexible</span></label>
+            <label class="choice"><input type="radio" name="timeline" value="asap"><span>As soon as possible</span></label>
+            <label class="choice"><input type="radio" name="timeline" value="2-4w"><span>2 to 4 weeks</span></label>
+            <label class="choice"><input type="radio" name="timeline" value="1-3m"><span>1 to 3 months</span></label>
+          </div>
+        </div>
+        <div class="field full"><label for="c-msg">About the project</label><textarea id="c-msg" name="message" placeholder="Tell us about your business, goals and anything important…"></textarea></div>
+        <div class="field full"><label>Attach a file (optional)</label>
+          <label class="file-drop"><svg width="22" height="22"><use href="#i-upload"/></svg><span data-file-label data-empty="Drop a file here or choose from your device">Drop a file here or <b>choose from your device</b></span><input type="file" name="attachment"></label>
+        </div>
+        <div class="field full"><button type="submit" class="btn btn-sun" style="justify-self:start">Send request <span class="ic"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></button></div>
+        <div class="form-ok has-mascot"><img class="ok-mascot" src="{{base}}assets/img/mohsen/thumbs.webp" alt="" width="488" height="600" loading="lazy" aria-hidden="true"><div><b>Done! We got your request</b><span>Mohsen has passed it to the team — we'll contact you within 24 working hours.</span></div></div>
+      </form>
+      <div class="perks-inline">
+        <span><svg width="16" height="16"><use href="#i-check"/></svg> Dedicated account manager</span>
+        <span><svg width="16" height="16"><use href="#i-check"/></svg> Clear timelines, transparent pricing</span>
+        <span><svg width="16" height="16"><use href="#i-check"/></svg> Measurable results, ongoing support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="padding-bottom:var(--space-section)">
+  <div class="map"><iframe title="Hulul office location in Dokki" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Abd%20El-Rahman%20Hussein%20St%2C%20Dokki%2C%20Giza%2C%20Egypt&output=embed"></iframe></div>
+</section>
